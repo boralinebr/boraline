@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet"
   >
 
@@ -36,7 +36,7 @@
       font-family: "Cormorant Garamond", serif;
     }
 
-    /* CABEÇALHO - MESMO PADRÃO DO ÁLBUM */
+    /* CABEÇALHO */
 
     .page-header {
       max-width: 1400px;
@@ -51,10 +51,8 @@
       left: 50px;
       top: 46px;
       z-index: 20;
-
       color: #56634B;
       text-decoration: none;
-
       font-family: "Cormorant Garamond", serif;
       font-size: 22px;
       font-weight: 600;
@@ -89,7 +87,7 @@
       margin: 0 auto;
     }
 
-    /* MENU - MESMO PADRÃO DO ÁLBUM */
+    /* MENU */
 
     .top-menu {
       position: fixed;
@@ -104,23 +102,18 @@
       position: fixed !important;
       top: 28px;
       right: 28px;
-
       width: 46px;
       height: 40px;
-
       padding: 0;
       margin: 0;
-
       background: transparent;
       border: none;
       cursor: pointer;
-
       display: flex !important;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 9px;
-
       z-index: 10001;
     }
 
@@ -136,35 +129,30 @@
       position: fixed !important;
       top: 0;
       right: 0;
-
       width: 280px;
       height: 100vh;
-
       padding: 110px 35px;
       background: #F8F7F4;
-
       display: flex !important;
       flex-direction: column;
       align-items: flex-start;
       gap: 28px;
-
       transform: translateX(100%);
       transition: transform 0.35s ease;
-
+      visibility: hidden;
       z-index: 10000;
     }
 
     .menu-links.open {
       transform: translateX(0);
+      visibility: visible;
     }
 
     .menu-links a {
       display: block;
-
       font-family: "Cormorant Garamond", serif;
       font-size: 25px;
       line-height: 1.2;
-
       color: #5E6F5A;
       text-decoration: none;
     }
@@ -188,12 +176,10 @@
     .chapter-number {
       text-align: center;
       color: #5E6F5A;
-
       font-family: "Inter", sans-serif;
       font-size: 12px;
       letter-spacing: 5px;
       text-transform: uppercase;
-
       margin-bottom: 20px;
     }
 
@@ -202,7 +188,6 @@
       font-size: 54px;
       font-weight: 500;
       line-height: 1.1;
-
       color: #5E6F5A;
       text-align: center;
       margin-bottom: 16px;
@@ -212,7 +197,6 @@
       font-family: "Inter", sans-serif;
       font-size: 13px;
       line-height: 1.6;
-
       color: #777;
       text-align: center;
       margin-bottom: 42px;
@@ -226,26 +210,32 @@
       margin: 0 auto 50px;
     }
 
+    /* TEXTOS DOS CONTOS */
+
     .chapter-text {
       max-width: 690px;
       margin: 0 auto;
+      text-align: left;
     }
 
     .chapter-text p {
       font-family: "Cormorant Garamond", serif;
-      font-size: 25px;
+      font-size: 24px;
+      font-weight: 400;
       line-height: 1.65;
       color: #343434;
       margin-bottom: 24px;
     }
 
-    .chapter-placeholder {
-      text-align: center;
+    /* PRIMEIRA FRASE EM ITÁLICO */
+
+    .chapter-text .opening-line {
       font-style: italic;
-      color: #777 !important;
+      font-weight: 400;
+      margin-bottom: 30px;
     }
 
-    /* COMENTÁRIOS - VERSÃO COMPACTA */
+    /* COMENTÁRIOS COMPACTOS */
 
     .comments {
       max-width: 380px;
@@ -279,11 +269,9 @@
     .comment-form textarea {
       width: 100%;
       padding: 8px 10px;
-
       border: 1px solid #D5D2CB;
       background: #FFFFFF;
       border-radius: 2px;
-
       font-family: "Inter", sans-serif;
       font-size: 12px;
       color: #343434;
@@ -303,11 +291,9 @@
       align-self: flex-start;
       margin-top: 4px;
       padding: 8px 16px;
-
       border: 0;
       background: #5E6F5A;
       color: #FFFFFF;
-
       font-family: "Inter", sans-serif;
       font-size: 11px;
       letter-spacing: 1px;
@@ -321,25 +307,21 @@
 
     .comments-note {
       margin-top: 10px;
-
       font-family: "Inter", sans-serif;
       font-size: 10px;
       line-height: 1.6;
       color: #777;
     }
 
-    /* RODAPÉ - MESMO PADRÃO DO ÁLBUM */
+    /* RODAPÉ */
 
     footer {
       max-width: 1300px;
       margin: 0 auto;
-
       padding: 22px 30px 35px;
       border-top: 1px solid #D8D5CF;
-
       text-align: center;
       color: #4E5947;
-
       font-size: 15px;
       letter-spacing: 5px;
     }
@@ -347,7 +329,6 @@
     footer span {
       display: block;
       margin-top: 4px;
-
       color: #555;
       font-size: 13px;
       font-style: italic;
@@ -423,8 +404,13 @@
       }
 
       .chapter-text p {
-        font-size: 22px;
+        font-size: 21px;
         line-height: 1.55;
+        margin-bottom: 20px;
+      }
+
+      .chapter-text .opening-line {
+        margin-bottom: 26px;
       }
 
       .comments {
@@ -460,11 +446,8 @@
     <nav class="menu-links" id="menuLinks">
 
       <a href="index.html">início</a>
-
       <a href="brasil.html">experiências Brasil</a>
-
       <a href="exterior.html">experiências Exterior</a>
-
       <a href="capitulos.html">capítulos</a>
 
     </nav>
@@ -482,14 +465,13 @@
     <div class="page-intro">
 
       <div class="eyebrow">
-         CAPÍTULOS
+        BORALINE · CAPÍTULOS
       </div>
 
       <h1>O coração</h1>
 
       <p>
-        Em forma de contos, trago aqui aquelas experiências que
-        aqueceram meu coração e me trouxeram de volta ao lar.
+        Em forma de contos, trago aqui aquelas que aqueceram meu coração e me trouxeram de volta ao lar.
       </p>
 
     </div>
@@ -498,7 +480,7 @@
 
   <main>
 
-    <!-- CAPÍTULO 01 -->
+    <!-- CAPÍTULO 01 - MARATONA SP -->
 
     <article class="chapter" id="maratona-sp">
 
@@ -521,9 +503,27 @@
         >
 
         <div class="chapter-text">
-          <p class="chapter-placeholder">
-            Um conto a ser escrito.
+
+          <p class="opening-line">
+            Minha filha me chamando na torcida foi o último som que escutei.
           </p>
+
+          <p>
+            Era 2011 e era a primeira de todas: a maratona de São Paulo. Não sabia bem ao certo porque estava ali, se por influência da minha amiga Angelita ou se só quis sentir pra onde minha intuição estava me arrastando. Corria há 2 anos e pensei: por que não?
+          </p>
+
+          <p>
+            Me lembro bem que ao entrar num túnel, quase que combinado, todos começaram a andar e eu fiquei sem saber o que fazer. Preparada ou não, me lembro de tentar focar na playlist que tinha preparado pra me salvar e sabia de cor, até, a sequência das músicas.
+          </p>
+
+          <p>
+            Lá pelos trinta e tantos quilômetros minhas coxas se chatearam e se rebelaram. Estavam decididas a causar e eu, na minha inexperiência total, comecei a bater nelas (como se estivesse amaciando uma carne) e elas ficaram mais chateadas. E foi nesse momento que eu me lembrei do livro que acabara de ler, o clássico do Dean Karnazes: 50 maratonas em 50 dias. Senti o que ele queria dizer com “correr com coração” e nunca mais me esqueci disso.
+          </p>
+
+          <p>
+            A eletricidade de estar perto de terminar algo que considerava impossível me dominou completamente. Não escutei minha filha e amigos chamar meu nome. Não escutei a música no ipod. Só sentia uma vibração no corpo e, ao cruzar a linha de chegada, não me aguentei de emoção e fiz xixi ali mesmo. Demorei um tempo pra entender o que tinha vivido, mas o que ficou, de fato, tatuado na minha memória era o “correr com coração”.
+          </p>
+
         </div>
 
         <section class="comments">
@@ -571,7 +571,8 @@
 
     </article>
 
-    <!-- CAPÍTULO 02 -->
+
+    <!-- CAPÍTULO 02 - TWO OCEANS -->
 
     <article class="chapter" id="two-oceans">
 
@@ -591,12 +592,43 @@
           class="chapter-image"
           src="two-oceans.jpg"
           alt="Two Oceans em Cape Town"
+          loading="lazy"
         >
 
         <div class="chapter-text">
-          <p class="chapter-placeholder">
-            Um conto a ser escrito.
+
+          <p class="opening-line">
+            Você está com dengue e não poderá correr.
           </p>
+
+          <p>
+            Tudo planejado pra minha primeira ultramaratona. A Two Oceans era conhecida com a mais bonita do mundo. Oceano Índico e Atlântico de uma só vez e eu e mais dois grandes amigos sonhávamos acordados.
+          </p>
+
+          <p>
+            Minha filha, Rafa, me perguntava coisas do tipo “tem wi fi no Safari”. Seria nossa primeira viagem juntas, um presente por ter passado no concurso, depois de tantos anos estudando.
+          </p>
+
+          <p>
+            Malas prontas e, dois dias antes de embarcar, o diagnóstico: dengue. Aquela médica tirou da minha mala tudo que passava perto da palavra corrida, salvando apenas o safari. Só sobrou o tênis, porque, afinal, era mais confortável.
+          </p>
+
+          <p>
+            A energia da África ou a vontade de correr, ou ambas, mudaram tudo e, na véspera, eu estava arranjando tudo o que eu precisava pra acompanhar meus amigos. “Não sei, só sei que foi assim”, como dizia Chicó, é o que resume.
+          </p>
+
+          <p>
+            O dia estava perfeito: os africanos cantando uma música na largada, as crianças vibrando nas ruas, o colorido das casinhas à beira da praia, as batatas cozidas dadas pelos staffs, algumas apresentações típicas e o que mais mexeu comigo foi uma mulher tocando violino no meio de uma vegetação alta, onde não esperava nada.
+          </p>
+
+          <p>
+            Em algum momento, a Van sentiu uma dor forte na perna e não conseguia correr e soltou um “vá embora porque não terminaremos no tempo limite” e eu, sem gaguejar, respondi: não era nem pra eu estar correndo, então, já estou no lucro.
+          </p>
+
+          <p>
+            Chegamos juntas dentro do tempo e havia uma alegria que não cabia em nós. E eu, ainda, tinha a Rafa me esperando com um abraço. Não dá muito pra entender, às vezes, como o universo pode conspirar tanto a nosso favor. Como um filme, pude acreditar que existem finais felizes depois de algumas pedrinhas no caminho.
+          </p>
+
         </div>
 
         <section class="comments">
@@ -644,7 +676,8 @@
 
     </article>
 
-    <!-- CAPÍTULO 03 -->
+
+    <!-- CAPÍTULO 03 - DELTA DO PARNAÍBA -->
 
     <article class="chapter" id="delta-parnaiba">
 
@@ -664,12 +697,55 @@
           class="chapter-image"
           src="2delta-parnaiba.jpg"
           alt="Desafio Delta do Parnaíba"
+          loading="lazy"
         >
 
         <div class="chapter-text">
-          <p class="chapter-placeholder">
-            Um conto a ser escrito.
+
+          <p class="opening-line">
+            Meu boné voou antes que eu tivesse tempo de começar a suar.
           </p>
+
+          <p>
+            Eu Estava prestes a afundar meus pés nas areias de Parnaíba, quando, chegando de barco para o início da corrida, o vento levou meu boné.
+          </p>
+
+          <p>
+            Ele esteve pacientemente esperando a chance de ser usado novamente, desde a corrida nos Lençois Maranhenses, que aconteceu sete anos antes, exatamente ali, do outro lado do rio que divide os territórios maranhenses e piauienses.
+          </p>
+
+          <p>
+            Pra não deixar a emoção de fora, começamos pelo mangue, como um batismo. Enfiar o pé na lama preta deixou tudo mais interessante, como passar ovo antes da farinha, num bife à milanesa.
+          </p>
+
+          <p>
+            Então, elas vieram. As dunas. Só uma entrada, porque o prato principal estava no final.
+          </p>
+
+          <p>
+            Aquele calorzinho só teve uma folga com a brisa do mar, numa praia onde o olhar se perdia.
+          </p>
+
+          <p>
+            Um personagem especial foi o nosso barqueiro, que, como toda a malemolência, dançava e cantava enquanto comíamos milho cozido.
+          </p>
+
+          <p>
+            Com a bateria física um pouquinho maior que a do relógio, que já estava zerada, encontrei um novo amigo, o Gustavo, pra decifrar as linhas menos difíceis a percorrer nos 20km de dunas finais.
+          </p>
+
+          <p>
+            Em algum momento, ele tirou o tênis e decidiu fazer à moda antiga. Diante daquela imensidão de areia, ele sumiu e reapareceu no pôr do sol, como um anjo.
+          </p>
+
+          <p>
+            A dançarina dos tecidos, a capoeira no mar, o forró, o Brasil incrível, tudo isso somados à sensação de ser abençoada por estar ali fazem qualquer um querer continuar o caminho.
+          </p>
+
+          <p>
+            E o mar noturno, com seu frescor, veio encerrando o caminho, molhando tudo, lembrando alguns incômodos adormecidos e fazendo os olhos enxergarem tudo com mais cor.
+          </p>
+
         </div>
 
         <section class="comments">
@@ -717,7 +793,8 @@
 
     </article>
 
-    <!-- CAPÍTULO 04 -->
+
+    <!-- CAPÍTULO 04 - DESERTO DO SAARA -->
 
     <article class="chapter" id="saara">
 
@@ -737,12 +814,63 @@
           class="chapter-image"
           src="saara.jpg"
           alt="Marathon des Sables no Saara"
+          loading="lazy"
         >
 
         <div class="chapter-text">
-          <p class="chapter-placeholder">
-            Um conto a ser escrito.
+
+          <p class="opening-line">
+            No silêncio do deserto, escuto um uivado.
           </p>
+
+          <p>
+            Eu me via correndo no Saara há algum tempo, como a Aretha Duarte me disse que se via ali, no Everest, quando via os documentários, mas tinha medo. Achava que não devia ir sozinha.
+          </p>
+
+          <p>
+            Foi lendo o Velho e o Mar, de Ernest Hemingway, que o pescador idoso Santiago - com sua aventura solitária no mar, durante dias, tirou o azar de anos sem pescar e capturou um peixe maior que seu barco – me encorajou a dizer SIM, pois me envergonhada.
+          </p>
+
+          <p>
+            Com minha companheira de quarto russa Natalia, começamos, cada uma no seu ritmo, pelas dunas. Um pouquinho bastante de areia, mas não muito pra não enjoar. Então, vieram as pedras por cima da areia. A distração era olhar o tamanho delas, que variava bastante em cor e tamanho, e as laterais que eram dunas ou rochas.
+          </p>
+
+          <p>
+            Às vezes aparecia um corredor perguntando sobre o Brasil e, às vezes, eu gostava. Penso que Brasil e os brasileiros trazem um calorzinho pro mundo.
+          </p>
+
+          <p>
+            Certo momento ouvi batidas constantes de uma música eletrônica e pensei na hora “Karina curtiria esse som”. Adorava poder estar no flow com aquele som, mas a razão voltou e me dei conta que eram as abas do boné que batiam no ouvido.
+          </p>
+
+          <p>
+            Avistei uma roda com uma fogueira e meus olhos enxergaram algo estranho: pessoas revestidas de lençóis brancos, como fantasmas. Chegando perto, reconheci que eram os “banheiros” da organização da prova. Nunca ri tanto de mim mesma!
+          </p>
+
+          <p>
+            Quando veio o pôr do sol, eu parecia outra pessoa. Não sei. Apesar de cansada, estava renovada com aquela energia africana e com a bisnaguinha com coca cola.
+          </p>
+
+          <p>
+            Quando estava no km60, no silêncio total do deserto, ouvi um uivado. Depois, de novo. E eu me lembro exatamente onde estava, porque subia a mais alta das montanhas de areias. Poderia ser um cachorro? Acredito que não. Tenho esse em alta conta e saberia diferenciar. Foi só no dia seguinte que soube do russo que teve um encontro infeliz com o Sr lobo.
+          </p>
+
+          <p>
+            Penso que ganhei a proteção que pedi, quando anoiteceu, e o Peter - o dinamarquês - se juntou a mim. De quando em quando me deslumbrava com o céu mais estrelado que já vi até ser interrompida por ele, achando que estávamos perdidos.
+          </p>
+
+          <p>
+            Era tanta luz no céu e um breu quase total onde pisávamos, que as dunas se dissolviam de grandes abismos, no topo, para pequenos morrinhos de areia.
+          </p>
+
+          <p>
+            E quando um andava, o outro também andava. Nada combinado. Um completo desconhecido ali comigo e eu só agradecia por ele estar ali.
+          </p>
+
+          <p>
+            Alguns camelos sinalizavam a chegada silenciosa na madrugada e eu buscava, ali, sinais de que estava no lugar certo e o rosto conhecido do meu amor. Encontrei uma profunda paz e me veio a sensação de ter vivido todas as emoções de uma vida inteira em um único dia.
+          </p>
+
         </div>
 
         <section class="comments">
@@ -790,7 +918,8 @@
 
     </article>
 
-    <!-- CAPÍTULO 05 -->
+
+    <!-- CAPÍTULO 05 - LA MISION -->
 
     <article class="chapter" id="la-mision">
 
@@ -810,12 +939,51 @@
           class="chapter-image"
           src="2la-mision.jpg"
           alt="La Mision em Passa Quatro"
+          loading="lazy"
         >
 
         <div class="chapter-text">
-          <p class="chapter-placeholder">
-            Um conto a ser escrito.
+
+          <p class="opening-line">
+            Talvez a Serra Fina tenha esse poder.
           </p>
+
+          <p>
+            Era uma prova que estava namorando há um tempo. Cresceu bastante e ganhou um lugar especial no coração dos apaixonados pelas montanhas. E eu, jogando nesse time, topei na hora quando meu querido amigo Oslain me chamou pra fazer.
+          </p>
+
+          <p>
+            Da categoria muito, muito, muito difícil, a distância escolhida exigia uma grande dedicação e eu estava, com uma nerd de óculos que senta na frente, atenta a isso.
+          </p>
+
+          <p>
+            Mas os caminhos vivem testando a gente.
+          </p>
+
+          <p>
+            Partindo de um estado de fraqueza e medo, por conta de uma infecção urinária, onde as chances de insucesso eram reais, para um de fé, de acreditar, tendo apenas um pequeno cheiro do que poderia estar por vir, segui na decisão de continuar o combinado e ver onde minha bonequinha estava me levando.
+          </p>
+
+          <p>
+            Estava lendo, como um guia de sobrevivência, o livro Mulheres que Correm com os Lobos, da incrível Clarissa Pinkola Estés, e me encantei por Vasalisa, a personagem que segue floresta em busca do fogo, sendo guiada por uma bonequinha dada por sua mãe, que seria, na verdade, sua verdadeira sabedoria interna, sua mulher selvagem, sua essência.
+          </p>
+
+          <p>
+            Loucura ou não, precisava sentir por mim mesma.
+          </p>
+
+          <p>
+            É tudo muito irracional. Talvez a Serra Fina tenha esse poder.
+          </p>
+
+          <p>
+            No final dela, eu me sentia inteira. Pronta pra continuar, com as pernas recarregadas e uma grande alegria estar ali. Conseguia correr e, por esse amor, era preenchida de alegria. Sem olhar para o tempo, segui com aquele sentimento sem moderação. Usei e abusei, mesmo, enquanto estava no flow.
+          </p>
+
+          <p>
+            Atualizando meu conceito de felicidade, cheguei melhor do que parti e, ainda, pude vivenciar meu grande amigo se acabar em lágrimas depois de um dia de lutas internas e externas que só ele conhecia intimamente.
+          </p>
+
         </div>
 
         <section class="comments">
@@ -899,9 +1067,15 @@
         aberto ? "true" : "false"
       );
 
+      menuButton.setAttribute(
+        "aria-label",
+        aberto ? "Fechar menu" : "Abrir menu"
+      );
+
     });
 
   </script>
 
 </body>
 </html>
+
