@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -421,6 +420,14 @@
 
     }
 
+  </style>
+
+
+  <style>
+    .approved-comments { font-family: Inter, sans-serif; font-size: 12px; line-height: 1.6; color: #343434; overflow-wrap: anywhere; }
+    .approved-comments > div { border-top: 1px solid #D5D2CB; margin-top: 16px; padding-top: 12px; }
+    .approved-comments strong { color: #5E6F5A; }
+    .approved-comments p { white-space: pre-wrap; }
   </style>
 
 </head>
@@ -957,7 +964,7 @@
           </p>
 
           <p>
-            Da categoria muito, muito, muito difícil, a distância escolhida exigia uma grande dedicação e eu estava, com uma nerd de óculos que senta na frente, atenta a isso.
+            Da categoria muito, muito difícil, a distância escolhida exigia uma grande dedicação e eu estava, como uma nerd de óculos que senta na frente, atenta a isso.
           </p>
 
           <p>
@@ -1078,6 +1085,108 @@
 
     });
 
+  </script>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+  <script>
+    document.querySelectorAll('.comment-form').forEach(form => {
+      const capitulo = form.dataset.chapter;
+      const botao = form.querySelector('button');
+      const aviso = document.createElement('p');
+      aviso.className = 'comments-note';
+      aviso.setAttribute('role', 'status');
+      const widget = document.createElement('div');
+      const lista = document.createElement('div');
+      lista.className = 'approved-comments';
+      form.insertBefore(widget, botao);
+      form.after(aviso);
+      form.closest('.comments').append(lista);
+      let widgetId = null;
+      let token = '';
+      let enviando = false;
+
+      function iniciarVerificacao() {
+        if (widgetId !== null) return true;
+        if (!window.turnstile) {
+          aviso.textContent = 'Verificação indisponível. Aguarde ou recarregue a página.';
+          return false;
+        }
+        widgetId = turnstile.render(widget, {
+          sitekey: '0x4AAAAAAGYheo8fqVo2R5g4',
+          action: 'comentario',
+          size: 'flexible',
+          callback: valor => { token = valor; aviso.textContent = ''; },
+          'expired-callback': () => { token = ''; },
+          'error-callback': () => {
+            token = '';
+            aviso.textContent = 'Não foi possível verificar. Tente novamente.';
+          }
+        });
+        return true;
+      }
+
+      form.addEventListener('focusin', iniciarVerificacao);
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (enviando) return;
+        if (!iniciarVerificacao()) return;
+        if (!token) {
+          aviso.textContent = 'Aguarde a verificação de segurança e clique em Enviar novamente.';
+          return;
+        }
+        enviando = true;
+        botao.disabled = true;
+        aviso.textContent = 'Enviando...';
+        try {
+          const resposta = await fetch('/api/comentarios', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              capitulo,
+              nome: form.elements.nome.value.trim(),
+              comentario: form.elements.comentario.value.trim(),
+              token
+            })
+          });
+          const dados = await resposta.json();
+          if (!resposta.ok || !dados.sucesso) throw new Error(dados.erro || 'Falha no envio.');
+          form.reset();
+          aviso.textContent = dados.mensagem;
+        } catch (erro) {
+          aviso.textContent = erro.message || 'Não foi possível enviar.';
+        } finally {
+          token = '';
+          if (widgetId !== null) {
+            turnstile.remove(widgetId);
+            widgetId = null;
+          }
+          enviando = false;
+          botao.disabled = false;
+        }
+      });
+      form.querySelectorAll('[disabled]').forEach(campo => campo.disabled = false);
+
+      async function carregarComentarios() {
+        try {
+          const resposta = await fetch('/api/comentarios?capitulo=' + encodeURIComponent(capitulo), { cache: 'no-store' });
+          if (!resposta.ok) throw new Error();
+          const dados = await resposta.json();
+          lista.replaceChildren();
+          for (const item of dados.comentarios) {
+            const bloco = document.createElement('div');
+            const nome = document.createElement('strong');
+            const texto = document.createElement('p');
+            nome.textContent = item.nome;
+            texto.textContent = item.comentario;
+            bloco.append(nome, texto);
+            lista.append(bloco);
+          }
+        } catch {
+          lista.textContent = 'Comentários temporariamente indisponíveis.';
+        }
+      }
+      carregarComentarios();
+    });
   </script>
 
 </body>
