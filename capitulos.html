@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -192,13 +193,19 @@
       margin-bottom: 16px;
     }
 
+    /* ÂNCORAS DOS CAPÍTULOS */
+
+    .chapter h2[id] {
+      scroll-margin-top: 30px;
+    }
+
     .chapter-meta {
       font-family: "Inter", sans-serif;
       font-size: 13px;
       line-height: 1.6;
       color: #777;
       text-align: center;
-      margin-bottom: 42px;
+      margin-bottom: 25px;
     }
 
     .chapter-image {
@@ -207,7 +214,6 @@
       max-height: 650px;
       object-fit: contain;
       margin: 0 auto 50px;
-      scroll-margin-top: 20px;
     }
 
     /* TEXTOS DOS CONTOS */
@@ -313,6 +319,30 @@
       color: #777;
     }
 
+    /* COMENTÁRIOS APROVADOS */
+
+    .approved-comments {
+      font-family: Inter, sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #343434;
+      overflow-wrap: anywhere;
+    }
+
+    .approved-comments > div {
+      border-top: 1px solid #D5D2CB;
+      margin-top: 16px;
+      padding-top: 12px;
+    }
+
+    .approved-comments strong {
+      color: #5E6F5A;
+    }
+
+    .approved-comments p {
+      white-space: pre-wrap;
+    }
+
     /* RODAPÉ */
 
     footer {
@@ -394,9 +424,15 @@
         font-size: 42px;
       }
 
+      /* POSICIONAMENTO DO TÍTULO NO CELULAR */
+
+      .chapter h2[id] {
+        scroll-margin-top: 25px;
+      }
+
       .chapter-meta {
         font-size: 12px;
-        margin-bottom: 30px;
+        margin-bottom: 20px;
       }
 
       .chapter-image {
@@ -420,36 +456,7 @@
       }
 
     }
-/* POSICIONAMENTO DOS CAPÍTULOS
-   AO CLICAR NAS FOTOS DA HOME */
 
-.chapter h2[id] {
-  scroll-margin-top: 30px;
-}
-
-.chapter-meta {
-  margin-bottom: 25px;
-}
-
-@media (max-width: 600px) {
-
-  .chapter h2[id] {
-    scroll-margin-top: 25px;
-  }
-
-  .chapter-meta {
-    margin-bottom: 20px;
-  }
-
-}
-  </style>
-
-
-  <style>
-    .approved-comments { font-family: Inter, sans-serif; font-size: 12px; line-height: 1.6; color: #343434; overflow-wrap: anywhere; }
-    .approved-comments > div { border-top: 1px solid #D5D2CB; margin-top: 16px; padding-top: 12px; }
-    .approved-comments strong { color: #5E6F5A; }
-    .approved-comments p { white-space: pre-wrap; }
   </style>
 
 </head>
@@ -529,6 +536,7 @@
           class="chapter-image"
           src="maratona-sp.jpg"
           alt="Maratona Internacional de São Paulo"
+          loading="eager"
         >
 
         <div class="chapter-text">
@@ -716,14 +724,13 @@
           Capítulo 03
         </div>
 
-        <h2>Delta do Parnaíba</h2>
+        <h2 id="delta-parnaiba">Delta do Parnaíba</h2>
 
         <div class="chapter-meta">
           Desafio Delta do Parnaíba · 60 km · Piauí · 11/2025
         </div>
 
         <img
-         <h2 id="delta-parnaiba">Delta do Parnaíba</h2>
           class="chapter-image"
           src="2delta-parnaiba.jpg"
           alt="Desafio Delta do Parnaíba"
@@ -834,14 +841,13 @@
           Capítulo 04
         </div>
 
-        <h2>Deserto do Saara</h2>
+        <h2 id="saara">Deserto do Saara</h2>
 
         <div class="chapter-meta">
           Marathon des Sables · 100 km · Marrocos · 01/2026
         </div>
 
         <img
-         <h2 id="saara">Deserto do Saara</h2>
           class="chapter-image"
           src="saara.jpg"
           alt="Marathon des Sables no Saara"
@@ -857,11 +863,11 @@
           <p>
             Eu me via correndo no Saara há algum tempo, como a Aretha Duarte me disse num encontro, que se via no Everest, quando o via nos documentários. Tinha medo. Achava que não devia ir sozinha.
           </p>
-          
+
           <p>
             Tinha medo. Achava que não devia ir sozinha.
           </p>
-          
+
           <p>
             Foi lendo o Velho e o Mar, de Ernest Hemingway, que o pescador idoso Santiago - com sua aventura solitária no mar, durante dias, tirou o azar de anos sem pescar e capturou um peixe maior que seu barco – me encorajou a dizer SIM, pois me senti envergonhada.
           </p>
@@ -954,7 +960,7 @@
     </article>
 
 
-    <!-- CAPÍTULO 05 - SERRA FINA -->
+    <!-- CAPÍTULO 05 - LA MISION -->
 
     <article class="chapter">
 
@@ -964,14 +970,13 @@
           Capítulo 05
         </div>
 
-        <h2>La Mision</h2>
+        <h2 id="la-mision">La Mision</h2>
 
         <div class="chapter-meta">
           La Mision · 55 km · Passa Quatro, MG · 08/2026
         </div>
 
         <img
-          <h2 id="la-mision">La Mision</h2>
           class="chapter-image"
           src="2la-mision.jpg"
           alt="La Mision em Passa Quatro"
@@ -1112,108 +1117,257 @@
 
   </script>
 
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
+
+  <!-- AJUSTE DO POSICIONAMENTO APÓS CARREGAMENTO -->
+
   <script>
+
+    window.addEventListener("load", function () {
+
+      const ancora = window.location.hash.slice(1);
+
+      const capitulosHome = [
+        "delta-parnaiba",
+        "saara",
+        "la-mision"
+      ];
+
+      if (capitulosHome.includes(ancora)) {
+
+        const destino = document.getElementById(ancora);
+
+        if (destino) {
+
+          destino.scrollIntoView({
+            behavior: "instant",
+            block: "start"
+          });
+
+        }
+
+      }
+
+    });
+
+  </script>
+
+
+  <!-- SISTEMA DE COMENTÁRIOS -->
+
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
+    defer
+  ></script>
+
+  <script>
+
     document.querySelectorAll('.comment-form').forEach(form => {
+
       const capitulo = form.dataset.chapter;
       const botao = form.querySelector('button');
+
       const aviso = document.createElement('p');
       aviso.className = 'comments-note';
       aviso.setAttribute('role', 'status');
+
       const widget = document.createElement('div');
+
       const lista = document.createElement('div');
       lista.className = 'approved-comments';
+
       form.insertBefore(widget, botao);
       form.after(aviso);
       form.closest('.comments').append(lista);
+
       let widgetId = null;
       let token = '';
       let enviando = false;
 
       function iniciarVerificacao() {
+
         if (widgetId !== null) return true;
+
         if (!window.turnstile) {
-          aviso.textContent = 'Verificação indisponível. Aguarde ou recarregue a página.';
+
+          aviso.textContent =
+            'Verificação indisponível. Aguarde ou recarregue a página.';
+
           return false;
+
         }
+
         widgetId = turnstile.render(widget, {
+
           sitekey: '0x4AAAAAAGYheo8fqVo2R5g4',
+
           action: 'comentario',
+
           size: 'flexible',
-          callback: valor => { token = valor; aviso.textContent = ''; },
-          'expired-callback': () => { token = ''; },
-          'error-callback': () => {
+
+          callback: valor => {
+
+            token = valor;
+            aviso.textContent = '';
+
+          },
+
+          'expired-callback': () => {
+
             token = '';
-            aviso.textContent = 'Não foi possível verificar. Tente novamente.';
+
+          },
+
+          'error-callback': () => {
+
+            token = '';
+
+            aviso.textContent =
+              'Não foi possível verificar. Tente novamente.';
+
           }
+
         });
+
         return true;
+
       }
 
       form.addEventListener('focusin', iniciarVerificacao);
+
       form.addEventListener('submit', async event => {
+
         event.preventDefault();
+
         if (enviando) return;
+
         if (!iniciarVerificacao()) return;
+
         if (!token) {
-          aviso.textContent = 'Aguarde a verificação de segurança e clique em Enviar novamente.';
+
+          aviso.textContent =
+            'Aguarde a verificação de segurança e clique em Enviar novamente.';
+
           return;
+
         }
+
         enviando = true;
         botao.disabled = true;
         aviso.textContent = 'Enviando...';
+
         try {
+
           const resposta = await fetch('/api/comentarios', {
+
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+
+            headers: {
+              'Content-Type': 'application/json'
+            },
+
             body: JSON.stringify({
+
               capitulo,
+
               nome: form.elements.nome.value.trim(),
+
               comentario: form.elements.comentario.value.trim(),
+
               token
+
             })
+
           });
+
           const dados = await resposta.json();
-          if (!resposta.ok || !dados.sucesso) throw new Error(dados.erro || 'Falha no envio.');
+
+          if (!resposta.ok || !dados.sucesso) {
+
+            throw new Error(
+              dados.erro || 'Falha no envio.'
+            );
+
+          }
+
           form.reset();
+
           aviso.textContent = dados.mensagem;
+
         } catch (erro) {
-          aviso.textContent = erro.message || 'Não foi possível enviar.';
+
+          aviso.textContent =
+            erro.message || 'Não foi possível enviar.';
+
         } finally {
+
           token = '';
+
           if (widgetId !== null) {
+
             turnstile.remove(widgetId);
             widgetId = null;
+
           }
+
           enviando = false;
           botao.disabled = false;
+
         }
+
       });
-      form.querySelectorAll('[disabled]').forEach(campo => campo.disabled = false);
+
+      form.querySelectorAll('[disabled]').forEach(campo => {
+
+        campo.disabled = false;
+
+      });
 
       async function carregarComentarios() {
+
         try {
-          const resposta = await fetch('/api/comentarios?capitulo=' + encodeURIComponent(capitulo), { cache: 'no-store' });
+
+          const resposta = await fetch(
+            '/api/comentarios?capitulo=' +
+            encodeURIComponent(capitulo),
+            { cache: 'no-store' }
+          );
+
           if (!resposta.ok) throw new Error();
+
           const dados = await resposta.json();
+
           lista.replaceChildren();
+
           for (const item of dados.comentarios) {
+
             const bloco = document.createElement('div');
             const nome = document.createElement('strong');
             const texto = document.createElement('p');
+
             nome.textContent = item.nome;
             texto.textContent = item.comentario;
+
             bloco.append(nome, texto);
             lista.append(bloco);
+
           }
+
         } catch {
-          lista.textContent = 'Comentários temporariamente indisponíveis.';
+
+          lista.textContent =
+            'Comentários temporariamente indisponíveis.';
+
         }
+
       }
+
       carregarComentarios();
+
     });
+
   </script>
 
 </body>
 </html>
+
 
