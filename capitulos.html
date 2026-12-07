@@ -420,7 +420,28 @@
       }
 
     }
+/* POSICIONAMENTO DOS CAPÍTULOS
+   AO CLICAR NAS FOTOS DA HOME */
 
+.chapter h2[id] {
+  scroll-margin-top: 30px;
+}
+
+.chapter-meta {
+  margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+
+  .chapter h2[id] {
+    scroll-margin-top: 25px;
+  }
+
+  .chapter-meta {
+    margin-bottom: 20px;
+  }
+
+}
   </style>
 
 
@@ -702,7 +723,7 @@
         </div>
 
         <img
-          id="delta-parnaiba"
+         <h2 id="delta-parnaiba">Delta do Parnaíba</h2>
           class="chapter-image"
           src="2delta-parnaiba.jpg"
           alt="Desafio Delta do Parnaíba"
@@ -820,7 +841,7 @@
         </div>
 
         <img
-          id="saara"
+         <h2 id="saara">Deserto do Saara</h2>
           class="chapter-image"
           src="saara.jpg"
           alt="Marathon des Sables no Saara"
@@ -950,7 +971,7 @@
         </div>
 
         <img
-          id="la-mision"
+          <h2 id="la-mision">La Mision</h2>
           class="chapter-image"
           src="2la-mision.jpg"
           alt="La Mision em Passa Quatro"
