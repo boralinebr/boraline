@@ -4,12 +4,12 @@
 
 <head>
 
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
 
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
-  />
+  >
 
   <title>Boraline | correr com coração</title>
 
@@ -22,44 +22,11 @@
   >
 
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap"
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="style.css?v=7" />
-
-  <style>
-
-    /* INSTAGRAM NO RODAPÉ */
-
-    .footer-instagram {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-top: 18px;
-    }
-
-    .footer-instagram a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      color: inherit;
-      text-decoration: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .footer-instagram a:hover {
-      opacity: 0.65;
-    }
-
-    .footer-instagram svg {
-      width: 25px;
-      height: 25px;
-    }
-
-  </style>
+  <link rel="stylesheet" href="style.css?v=9">
 
 </head>
 
@@ -72,35 +39,26 @@
   <header class="top-menu">
 
     <button
+      type="button"
       class="menu-button"
       id="menuButton"
       aria-label="Abrir menu"
       aria-expanded="false"
+      aria-controls="menuLinks"
     >
       <span></span>
       <span></span>
     </button>
 
-    <nav
-      class="menu-links"
-      id="menuLinks"
-    >
+    <nav class="menu-links" id="menuLinks">
 
-      <a href="index.html">
-        início
-      </a>
+      <a href="index.html">início</a>
 
-      <a href="brasil.html">
-        experiências Brasil
-      </a>
+      <a href="brasil.html">experiências Brasil</a>
 
-      <a href="exterior.html">
-        experiências Exterior
-      </a>
+      <a href="exterior.html">experiências Exterior</a>
 
-      <a href="capitulos.html">
-        capítulos
-      </a>
+      <a href="capitulos.html">capítulos</a>
 
     </nav>
 
@@ -121,20 +79,21 @@
       playsinline
       poster="hero.jpg"
     >
-      <source
-        src="hero.mp4"
-        type="video/mp4"
-      >
+
+      <source src="hero.mp4" type="video/mp4">
+
     </video>
 
     <div class="hero-overlay"></div>
 
     <div class="hero-content">
+
       <img
         class="logo-img"
         src="logo-boraline.png?v=2"
         alt="Boraline"
       >
+
     </div>
 
   </section>
@@ -196,8 +155,6 @@
     </div>
 
 
-    <!-- GALERIA COM TRÊS FOTOS -->
-
     <div class="experiences-grid">
 
       <!-- LENÇÓIS MARANHENSES -->
@@ -210,10 +167,12 @@
         >
 
           <div class="experience-photo">
+
             <img
               src="2lencois-maranhenses.jpg"
               alt="Corrida nos Lençóis Maranhenses"
             >
+
           </div>
 
           <figcaption>
@@ -236,10 +195,12 @@
         >
 
           <div class="experience-photo">
+
             <img
               src="ultramacho.jpg"
               alt="Corrida na Chapada dos Guimarães"
             >
+
           </div>
 
           <figcaption>
@@ -262,10 +223,12 @@
         >
 
           <div class="experience-photo">
+
             <img
               src="londres.jpg"
               alt="London Marathon"
             >
+
           </div>
 
           <figcaption>
@@ -304,6 +267,7 @@
 
     </div>
 
+
     <div class="chapters-grid">
 
       <!-- DELTA DO PARNAÍBA -->
@@ -316,10 +280,12 @@
         >
 
           <div class="chapter-photo">
+
             <img
               src="2delta-parnaiba.jpg"
               alt="Desafio Delta do Parnaíba"
             >
+
           </div>
 
           <figcaption>
@@ -341,10 +307,12 @@
         >
 
           <div class="chapter-photo">
+
             <img
               src="saara.jpg"
               alt="Marathon des Sables no Saara"
             >
+
           </div>
 
           <figcaption>
@@ -366,10 +334,12 @@
         >
 
           <div class="chapter-photo">
+
             <img
               src="2la-mision.jpg"
               alt="La Mision em Passa Quatro"
             >
+
           </div>
 
           <figcaption>
@@ -389,13 +359,61 @@
        RODAPÉ
   ========================== -->
 
-  <footer>
+  <footer class="home-footer">
+
+
+    <!-- SOBRE MIM -->
+
+    <section class="footer-about">
+
+      <div class="footer-about-photo">
+
+        <img
+          src="sobre-mim.jpg"
+          alt="Aline em uma paisagem de montanhas"
+          loading="lazy"
+        >
+
+      </div>
+
+
+      <div class="footer-about-text">
+
+        <h2>Sobre mim</h2>
+
+        <p>
+          Olá, prazer! Eu sou a Aline. Que bom ter você aqui!
+        </p>
+
+        <p>
+          Sou auditora fiscal e descobri a corrida durante a preparação para o concurso público. O que começou como uma busca por saúde e disposição se tornou uma paixão que me levou a correr maratonas e ultramaratonas pelo mundo.
+        </p>
+
+        <p>
+          Outra paixão que corre em paralelo é a leitura.
+        </p>
+
+        <p>
+          Entre caminhos e páginas, descubro novos lugares, conheço pessoas e aprendo um pouco mais sobre mim mesma.
+        </p>
+
+        <p>
+          E é um pouco dessa jornada que quero compartilhar com você no Boraline.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- IDENTIDADE BORALINE -->
 
     BORALINE
 
     <span>
       correr com coração
     </span>
+
 
     <!-- INSTAGRAM -->
 
@@ -453,7 +471,7 @@
 
 
   <!-- =========================
-       MENU
+       FUNCIONAMENTO DO MENU
   ========================== -->
 
   <script>
@@ -464,22 +482,24 @@
     const menuLinks =
       document.getElementById("menuLinks");
 
-    menuButton.addEventListener(
-      "click",
-      function () {
+    menuButton.addEventListener("click", function () {
 
-        menuLinks.classList.toggle("open");
+      menuLinks.classList.toggle("open");
 
-        const aberto =
-          menuLinks.classList.contains("open");
+      const aberto =
+        menuLinks.classList.contains("open");
 
-        menuButton.setAttribute(
-          "aria-expanded",
-          aberto ? "true" : "false"
-        );
+      menuButton.setAttribute(
+        "aria-expanded",
+        aberto ? "true" : "false"
+      );
 
-      }
-    );
+      menuButton.setAttribute(
+        "aria-label",
+        aberto ? "Fechar menu" : "Abrir menu"
+      );
+
+    });
 
 
     // Muda a cor do menu ao sair do vídeo
@@ -518,4 +538,3 @@
 
 </body>
 </html>
-
